@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>LMS Patterns — Observer / Strategy / Command (HTML+CSS+JS)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>LMS Patterns Demo</h1>
+      <p>Observer (notifications), Strategy (grading), Command (enroll/drop/submit + undo)</p>
+    </header>
+
+    <main>
+      <section class="panel">
+        <h2>Courses & Assignments (Observer)</h2>
+        <div class="row">
+          <label>Course:
+            <select id="courseSelect"></select>
+          </label>
+          <input id="assignmentTitle" placeholder="Assignment title" />
+          <input id="assignmentDue" placeholder="Due date (YYYY-MM-DD)" />
+          <button id="publishBtn">Publish Assignment (notify students)</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Students & Inbox</h2>
+        <div class="row">
+          <label>Student:
+            <select id="studentSelect"></select>
+          </label>
+          <button id="viewInboxBtn">View Inbox</button>
+          <button id="clearInboxBtn">Clear Inbox</button>
+        </div>
+        <div id="inbox" class="inbox"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Enrollment (Command)</h2>
+        <div class="row">
+          <button id="enrollBtn">Enroll Selected Student into Selected Course</button>
+          <button id="dropBtn">Drop Selected Student from Selected Course</button>
+          <button id="undoBtn">Undo Last Command</button>
+        </div>
+        <div id="enrollments" class="small-box"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Grading (Strategy)</h2>
+        <div class="row">
+          <label>Strategy:
+            <select id="gradingSelect">
+              <option value="percentage">Percentage</option>
+              <option value="cgpa">CGPA</option>
+              <option value="passfail">Pass/Fail</option>
+            </select>
+          </label>
+          <input id="threshold" placeholder="Pass threshold (for Pass/Fail, default 40)" />
+          <button id="setStrategyBtn">Set Strategy</button>
+        </div>
+
+        <div class="row">
+          <input id="scores" placeholder="Enter scores comma-separated (e.g. 78,90,65)" />
+          <button id="computeBtn">Compute Grade</button>
+        </div>
+        <pre id="gradeResult" class="small-box"></pre>
+      </section>
+
+      <section class="panel">
+        <h2>Course Actions Log</h2>
+        <div id="log" class="log"></div>
+      </section>
+    </main>
+
+    <footer>Open the console to see pattern debug prints. This demo is in-memory for learning.</footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
